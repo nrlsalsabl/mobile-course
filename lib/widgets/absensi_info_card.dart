@@ -3,29 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-class AbsensiInfo {
-  final int userId;
-  final int id;
-  final String title;
-  final String body;
+import '../models/absensi_info.dart';
 
-  const AbsensiInfo({
-    required this.userId,
-    required this.id,
-    required this.title,
-    required this.body,
-  });
-
-  // Factory constructor untuk mengonversi Map JSON ke Objek AbsensiInfo
-  factory AbsensiInfo.fromJson(Map<String, dynamic> json) {
-    return AbsensiInfo(
-      userId: json['userId'] as int,
-      id: json['id'] as int,
-      title: json['title'] as String,
-      body: json['body'] as String,
-    );
-  }
-}
 
 Future<AbsensiInfo> fetchAbsensiInfo() async {
   final uri = Uri.parse('https://jsonplaceholder.typicode.com/posts');
